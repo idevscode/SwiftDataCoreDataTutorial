@@ -6,15 +6,29 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct SwiftDataPOCApp: App {
-    let persistenceController = PersistenceController.shared
-
+    
+    var sharedModelContainer: ModelContainer = {
+            let schema = Schema([TransactionModel.self])
+            let configuration = ModelConfiguration()
+            return try! ModelContainer(for: schema, configurations: [configuration])
+        }()
+        
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            TransactionListScreen(modelContext: sharedModelContainer.mainContext)
         }
+//        .modelContainer(for: TransactionModel.self)
     }
+        
 }
+
+
+/*
+ let persistenceController = PersistenceController.shared
+   ContentView()
+    .environment(\.managedObjectContext, persistenceController.container.viewContext)
+*/
